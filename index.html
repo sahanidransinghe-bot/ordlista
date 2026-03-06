@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmeringsordlista</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2a4fbf;
+    }
+
+    .search {
+      display: block;
+      margin: 20px auto;
+      padding: 12px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 25px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 12px auto;
+      max-width: 700px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .term {
+      font-weight: bold;
+      color: #3d6be6;
+      margin-bottom: 5px;
+    }
+
+    .definition {
+      color: #555;
+    }
+
+    .no-result {
+      text-align: center;
+      color: #888;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📘 Programmeringsordlista</h1>
+
+  <input type="text" id="searchInput" class="search" placeholder="Sök ett ord...">
+
+  <div id="wordList"></div>
+
+  <script>
+    const words = [
+      { term: "HTML", definition: "Språket som bygger upp strukturen på en webbsida." },
+      { term: "CSS", definition: "Språket som styr design och layout på en webbsida." },
+      { term: "JavaScript", definition: "Gör webbsidor interaktiva." },
+      { term: "Variabel", definition: "En låda som lagrar data." },
+      { term: "Funktion", definition: "En kodbit som kan återanvändas." },
+      { term: "Array", definition: "En lista med flera värden." },
+      { term: "Objekt", definition: "En samling data med egenskaper." },
+      { term: "Loop", definition: "Kod som upprepas flera gånger." },
+      { term: "If-sats", definition: "Kod som körs om ett villkor är sant." },
+      { term: "Responsiv design", definition: "När en webbplats anpassar sig till olika skärmstorlekar." },
+      { term: "DOCTYPE", definition: "Vilket programmeringsspråk du använder."},
+      { term: "head", definition: "Rubrik."},
+      { term: "link", definition: "koppling till en annan fil."},
+      { term: "div", definition: "uppdelning/gruppera innehåll."},
+      { term: "margin", definition: "utrymme utanför ett element"},
+      { term: "border", definition: "kan utanför element"},
+      { term: "border-radius", definition: "rundade hörn"}
+    ];
+
+    const wordList = document.getElementById("wordList");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderWords(filter = "") {
+      wordList.innerHTML = "";
+
+      const filtered = words.filter(word =>
+        word.term.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        wordList.innerHTML = "<div class='no-result'>Inga ord hittades.</div>";
+        return;
+      }
+
+      filtered.forEach(word => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="term">${word.term}</div>
+          <div class="definition">${word.definition}</div>
+        `;
+        wordList.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderWords(searchInput.value);
+    });
+
+    renderWords();
+  </script>
+
+</body>
+</html>
